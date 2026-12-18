@@ -101,7 +101,7 @@ class Scope:
             if ".." in p.parts or (os.name == "nt" and p.drive and not p.is_absolute()):
                 raise ScopeError("Ambiguous path")
             p = p.absolute()
-            if p.parent == p or _unsafe(p.name) or str(p).startswith(("//", "\\\\")):
+            if p.parent == p or any(_unsafe(name) for name in p.parts[1:]) or str(p).startswith(("//", "\\\\")):
                 raise ScopeError("Choose an ordinary subfolder")
             if os.name == "nt":
                 import ctypes

@@ -10,6 +10,15 @@ def inspect(path, kind="pdf", confidence="verified", flags=frozenset()):
 
 
 class EligibilityTests(unittest.TestCase):
+    def test_managed_and_private_contexts(self):
+        for folder in ["TimeMachine", "Backups.backupdb", "FileHistory", "WindowsImageBackup",
+                       "Photos.lrdata", "Albums.fcpbundle", "OneDrive - work", "Google Drive"]:
+            self.assertTrue(inspect(folder + "/slide.pdf")[1])
+        for marker in ["package-lock.json", "Pipfile", "yarn.lock", "poetry.lock", "go.sum"]:
+            self.assertIn("project", folder_flags("desk", {marker}))
+        for item in ["体检单.pdf", "PaySlip-01.pdf", "门诊记录.pdf", "medical.pdf"]:
+            self.assertEqual(inspect(item)[0], "sensitive")
+
     def test_supported_kinds_and_aliases(self):
         for group, formats in {
             "images": "jpg jpeg png webp gif bmp tif tiff",

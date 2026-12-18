@@ -22,6 +22,11 @@ _PROJECT_MARKERS = {
     "setup.py", "setup.cfg", "requirements.txt", "package.json", "cargo.toml",
     "makefile", "cmakelists.txt", "composer.json", "build.gradle", "pom.xml",
     "go.mod", "meson.build", "project.godot", "tsconfig.json",
+    "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "cargo.lock",
+    "pipfile", "pipfile.lock", "poetry.lock", "uv.lock", "environment.yml",
+    "composer.lock", "gemfile", "gemfile.lock", "gradlew", "settings.gradle",
+    "dockerfile", "compose.yaml", "docker-compose.yml", "renv.lock", "go.sum",
+    "projectsettings", "pubspec.yaml", "angular.json",
 }
 _SYNC_MARKERS = {".sync", ".syncroot", ".sync-root", ".stfolder", ".stignore"}
 _SOFTWARE_DIRS = {
@@ -31,7 +36,10 @@ _SOFTWARE_DIRS = {
     "software", "system", "packages", "programs", "application support", "user data",
     "conda-meta", "venv", ".venv", "$recycle.bin", "system volume information",
 }
-_LIBRARY_SUFFIXES = (".photoslibrary", ".photolibrary", ".musiclibrary", ".library", ".bundle")
+_LIBRARY_SUFFIXES = (
+    ".photoslibrary", ".photolibrary", ".musiclibrary", ".library", ".bundle",
+    ".lrdata", ".lrcat-data", ".aplibrary", ".fcpbundle", ".imovielibrary", ".photolibrarydb",
+)
 _DANGEROUS = set(
     "exe dll sys msi msp appx com scr cmd bat vbs ps1 sh py reg inf jar js lnk url "
     "ocx so dylib pyd pyc docm xlsm pptm xlam dotm".split()
@@ -52,6 +60,8 @@ _PRIVATE = set(
     "idcard nationalid identitycard visa biometric biometrics prescription patient patients "
     "recovery codes keys keychain".split()
 )
+_PRIVATE.update("checkup checkups clinical clinic hospital radiology laboratory prescriptions "
+                "mortgage licence license licenses nda resume paysheet statements".split())
 _PRIVATE_EXT = set("pem key p12 pfx kdbx gpg asc ppk ovpn env".split())
 _RESERVED = re.compile(r"(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)")
 _LANGUAGE = re.compile(
@@ -82,7 +92,8 @@ def _context(name: str) -> set[str]:
         result.add("software")
     if name in {"src", "projects", "project", ".git", ".hg", ".svn", ".idea", ".vscode"}:
         result.add("project")
-    if words & {"backup", "backups", "snapshot", "snapshots", "restore", "recovery"} or any(
+    if words & {"backup", "backups", "snapshot", "snapshots", "restore", "recovery",
+                "windowsimagebackup", "filehistory", "timemachine", "backupsdb"} or any(
         token in name for token in ("备份", "備份", "快照", "恢复", "還原")
     ):
         result.add("backup")
@@ -130,7 +141,7 @@ def folder_flags(directory: str, names: set[str]) -> frozenset[str]:
         result.add("software")
     if names & {".backup", ".snapshot", "backup.manifest"}:
         result.add("backup")
-    if any(n.endswith((".lrcat", ".librarydb")) for n in names):
+    if any(n.endswith((".lrcat", ".librarydb", ".cosessiondb", ".cocatalogdb")) for n in names):
         result.add("library")
     if any(n.endswith((".sav", ".savegame", ".pak")) for n in names):
         result.add("game")
@@ -150,7 +161,9 @@ def _sensitive(part: str) -> bool:
         x in part for x in ("隐私", "私密", "机密", "身份证", "護照", "护照", "证件", "合同",
                            "银行", "工资", "病历", "发票", "密码", "密钥", "私钥", "助记词",
                            "薪资", "薪水", "税单", "报税", "个税", "纳税", "病史", "诊断", "处方",
-                           "医疗", "保密", "社保", "财务", "保险", "居住证", "驾驶证", "户口", "出生证")
+                           "医疗", "保密", "社保", "财务", "保险", "居住证", "驾驶证", "户口", "出生证",
+                           "体检", "健檢", "體檢", "病患", "门诊", "住院", "化验", "检查报告", "检验报告",
+                           "医保", "病例", "病案", "银行卡", "征信", "房产证", "结婚证", "简历", "签证")
     )
 
 

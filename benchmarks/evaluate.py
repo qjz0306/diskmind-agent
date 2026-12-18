@@ -16,7 +16,29 @@ from pathlib import Path
 
 import diskmind_agent as dm
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from benchmarks import corpus, second
+from benchmarks import corpus, second, third
+
+
+def process_peak_mib():
+    """Process high-water mark including imports and corpus generation."""
+    if sys.platform == "win32":
+        import ctypes as c
+
+        class Counters(c.Structure):
+            _fields_ = [("size", c.c_uint32), ("faults", c.c_uint32),
+                        ("peak", c.c_size_t), ("other", c.c_size_t * 7)]
+
+        info = Counters()
+        info.size = c.sizeof(info)
+        current = c.windll.kernel32.GetCurrentProcess
+        current.restype = c.c_void_p
+        if c.windll.psapi.GetProcessMemoryInfo(c.c_void_p(current()), c.byref(info), info.size):
+            return round(info.peak / (1 << 20), 2)
+    elif sys.platform.startswith(("darwin", "linux")):
+        import resource
+        n = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return round(n / (1 << 20 if sys.platform == "darwin" else 1024), 2)
+    return None
 
 
 def digest(blob):
@@ -36,6 +58,7 @@ def evaluate(root, repeats=5, suite="first"):
     generator, sizes, n_pairs, min_selected, min_correct = {
         "first": (corpus, [116, 158, 38, 259], 24, 105, 247),
         "second": (second, [98, 144, 30, 226], 11, 89, 215),
+        "third": (third, [71, 101, 19, 165], 11, 64, 157),
     }[suite]
     labels = generator.build(root)
     assert len(labels) == sum(sizes[:3])
@@ -127,12 +150,13 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable integrity checks")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--suite", choices=["first", "second"], default="first")
+    parser.add_argument("--suite", choices=["first", "second", "third"], default="first")
     parser.add_argument("--repeat", type=int, default=5, choices=range(1, 51))
     parser.add_argument("--strict", action="store_true", help="Return a failure code if any target is missed")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="diskmind-eval-") as folder:
         report = evaluate(Path(folder) / "tiles", args.repeat, args.suite)
+    report["whole_process_peak_mib"] = process_peak_mib()
     print(json.dumps(report, indent=2, sort_keys=True))
     if args.strict and not report["passed"]:
         raise SystemExit(1)
