@@ -1,0 +1,7 @@
+include LICENSE README.md
+recursive-include skills *.md *.yaml
+recursive-include benchmarks *.py *.md
+recursive-include research *.md *.json *.csv *.gz *.py
+recursive-include tests *.py
+include output/pdf/DiskMind-Research.pdf
+prune lab-scratch

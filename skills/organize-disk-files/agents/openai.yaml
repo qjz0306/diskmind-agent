@@ -1,0 +1,4 @@
+interface:
+  display_name: "DiskMind Agent"
+  short_description: "Preview file organization and find duplicates"
+  default_prompt: "Use $organize-disk-files to preview a safe, read-only organization plan for my chosen folder."

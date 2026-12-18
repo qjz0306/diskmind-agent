@@ -1,0 +1,172 @@
+{
+  "last_rehearsal": {
+    "crash_recoveries": 2,
+    "fixture_count": 429,
+    "moves": 36,
+    "parked": 5,
+    "unchanged": 388,
+    "verified": 429
+  },
+  "post_score": {
+    "multi_frame": 2,
+    "relabelled": 0,
+    "support": 39,
+    "unresolved": 15
+  },
+  "prior_rehearsals": {
+    "cases": 67,
+    "crashes": 39,
+    "ok": 67
+  },
+  "release_counts": {
+    "additional": 528,
+    "correct": 6695,
+    "format": 33896,
+    "initial": 6676,
+    "middle": 6695,
+    "n": 35493,
+    "prior_format": 33795,
+    "prior_roles": 34049,
+    "prior_verified": 31674,
+    "references": 6697,
+    "roles": 34049,
+    "supported": 32254,
+    "verified": 31726
+  },
+  "release_extras": {
+    "additional_matches_in_reference": 0,
+    "changed_actions": 0,
+    "not_in_reference": 88
+  },
+  "release_first_pass": {
+    "high": 126,
+    "probable": 2044,
+    "suspected": 84,
+    "unknown": 1513,
+    "verified": 31726
+  },
+  "release_reference_mismatches": {
+    "apng_vs_png": 2
+  },
+  "role_comparison": {
+    "dev80_adjusted": {
+      "exact": 65,
+      "fn": 15,
+      "fp": 1,
+      "hazards": 0,
+      "n": 80,
+      "tp": 65
+    },
+    "new120_v5": {
+      "exact": 64,
+      "fn": 52,
+      "fp": 12,
+      "hazards": 6,
+      "n": 120,
+      "tp": 76
+    },
+    "new120_v6": {
+      "exact": 93,
+      "fn": 27,
+      "fp": 2,
+      "hazards": 0,
+      "n": 120,
+      "tp": 101
+    },
+    "stress72_v5": {
+      "exact": 49,
+      "fn": 20,
+      "fp": 8,
+      "hazards": 5,
+      "n": 72,
+      "tp": 54
+    },
+    "stress72_v6": {
+      "exact": 50,
+      "fn": 22,
+      "fp": 1,
+      "hazards": 0,
+      "n": 72,
+      "tp": 52
+    }
+  },
+  "role_development": {
+    "n": 11831,
+    "new": 10485,
+    "old": 8279,
+    "recovered": 2365,
+    "withdrawn": 159
+  },
+  "round_three": {
+    "boost": 554,
+    "correct": 6635,
+    "covered": 33712,
+    "n": 35493,
+    "ref": 6641,
+    "roles": 34129,
+    "supported": 32057,
+    "verified": 31503
+  },
+  "scanner": {
+    "V10": {
+      "correct": 1820,
+      "covered": 11280,
+      "known": 1832,
+      "n": 11831,
+      "verified": 9489
+    },
+    "V9": {
+      "correct": 1820,
+      "covered": 10694,
+      "known": 1832,
+      "n": 11831,
+      "verified": 6361
+    }
+  },
+  "scanner_comparison": {
+    "blind-V10": {
+      "correct": 1954,
+      "cpu": 1.21475,
+      "hits": 11184,
+      "n": 11831,
+      "peak_increment": 3620864,
+      "read_bytes": 27230820,
+      "reference": 1973,
+      "seconds": 1.6265,
+      "verified": 9390
+    },
+    "blind-V11": {
+      "correct": 1954,
+      "cpu": 1.5395,
+      "hits": 11184,
+      "n": 11831,
+      "peak_increment": 3575808,
+      "read_bytes": 27329900,
+      "reference": 1973,
+      "seconds": 0.98875,
+      "verified": 10617
+    },
+    "orig-V10": {
+      "correct": 1820,
+      "cpu": 2.383,
+      "hits": 11280,
+      "n": 11831,
+      "peak_increment": 3543040,
+      "read_bytes": 32769892,
+      "reference": 1832,
+      "seconds": 3.84475,
+      "verified": 9489
+    },
+    "orig-V11": {
+      "correct": 1820,
+      "cpu": 2.73025,
+      "hits": 11280,
+      "n": 11831,
+      "peak_increment": 3502080,
+      "read_bytes": 32868972,
+      "reference": 1832,
+      "seconds": 1.9145,
+      "verified": 10695
+    }
+  }
+}

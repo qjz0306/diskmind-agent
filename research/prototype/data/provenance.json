@@ -1,0 +1,166 @@
+{
+  "artifact_schema": 1,
+  "input_report_sha256": {
+    "additional_controls": "55b9bde96f3da64276c9ce08a6d7d2b8657ecc57d52557c2e5e089adc5ac6d91",
+    "all-plans": "80c229b72efb6f3dc99912bc9ad2cd258dfbd16169946f5ee7817d4b7239fffc",
+    "assessment": "5716c8643a614fa62fb4a160ae786b2fb3e1bdd562eabdc3de4be71267c4873b",
+    "development": "0f1c020cd423d2951f78ffa9b3398167c6d243194f46e2e088a42c2e6909bdef",
+    "exam": "051338db5d34f872a5b9d025aab510a3bf1b77cf8127a89b36aee250a93ddd2d",
+    "field_levels": "1f002ec812aa5793dd92c879c833c92ee992ee3a1d0f665cf324ddbb9a6c30e8",
+    "first_comparison": "3ba03bd863b8fca0a5a147b3d2f1eb1ba9c234f3fa3cc06855206c9d4606f38d",
+    "held_out": "48a83fe6ed77917d24325469e6ac6b4010881151cce1cef7f18f014e2cfc3fec",
+    "owner": "b6e968342c30e2c1c73b096bec1e384f096eb5075dc494c579e208207407c7ad",
+    "package_first": "ecbe969a192bcb46c0aeb4b167095fa0a75a51ad1617a66cae63c1198c19cf13",
+    "package_revised": "ac9ae7e61e077b2c6e09546110cc0ea764327464da1dbed8bdf6ad5e9fb059cc",
+    "phases": "e9428eafcba30543d9f1a6ec9e08a589940b75173ef6215bc21a5d99fa2627c3",
+    "plan_selection": "72e688fdc6f9c6f0c5c623358b68a60915b528161aa8ea281837685ee806da8d",
+    "purpose": "0f39246ddfcd090b349bf0113e2788c3d55f666e856fb15ebab112f4df58e4d8",
+    "rehearsal": "ba0f42170439bfb3c542fa12084f86dbf2b2e41e98f2e758723f6b77fded1d17",
+    "release_assessment": "cb18fa155e81b8ebef1a8029dc5a752480b28f1a2f3a93c218d96d0dbe5f3e2f",
+    "release_design": "711243fce8a6c3ea8c50f2f7c55d05877409253e55e6be7bde1908ce6e4f1cda",
+    "repeat": "c98069f7ea7d1cb57512c106ae57a4da6e73e4189884dcef519ef52b0f83eafd",
+    "reuse": "0cc5b34f30eca3043df756b47337ddb7642ff21a6305eac90548b0f2fe97e6f7",
+    "role": "e3ee2f1fcd83e9cdcfa9840d6ad5424bb495b2b738610ceb1a3f661e99d37dd7",
+    "scan": "104e0809a435e904f7ffde27205f40dddd657cd259ef83b49bcfc5739c169c1b",
+    "scope_ancestor": "a1e6fa7d0d748271e57a756b6b63fa62787d856da10e82a47db524ff48ff2be9",
+    "scope_combined": "03c4f19affcc0360c00520d9c0aaecedb898418a4696259b211063e0a5c2c85d",
+    "scope_first": "dabe2c47bb0d259fc1b65b1d58212582ac41b82b45cf8c86f1c084570c924b16",
+    "second_comparison": "1fb87f88d662c693b00c54d511de85c6a95922a1a6a4118b397962e2907007d2",
+    "shortlist": "1e53aa706525a7e190fde4a498329f506ce1bbef44ac59e0410e0d80257075d4",
+    "third_comparison": "d5ae05ea2f031938429e2895eb745aefa3085187ee65951e30c919b6f80db041",
+    "timing": "c3a7410b73f524a1f21964eb92532c5712c19137955f888aedc4d4e81c2f7481",
+    "tradeoff": "85893e4226d759bb305af917e4b74fe092c180a235739c25d365ce1160f9482a"
+  },
+  "tables": {
+    "all-plans.csv.gz": {
+      "bytes": 3866,
+      "inputs": [
+        "all-plans"
+      ],
+      "rows": 648,
+      "sha256": "c2ff3ff33b900c7831cafe6e393b386a02f421a0d9e5d0055273b20048643f2a"
+    },
+    "blocks.csv": {
+      "bytes": 846,
+      "inputs": [
+        "release_assessment",
+        "tradeoff"
+      ],
+      "rows": 3,
+      "sha256": "8c68e7e3e8c380f7e911d5a8d1feb02a73704b679481a375d087ac9932a9231e"
+    },
+    "earlier.csv": {
+      "bytes": 471,
+      "inputs": [
+        "first_comparison",
+        "second_comparison",
+        "third_comparison"
+      ],
+      "rows": 6,
+      "sha256": "88924a98144bf98b685122aa71b69529f9ea65702781c0a52ab06a460a1d65b0"
+    },
+    "milestones.json": {
+      "bytes": 3249,
+      "inputs": [
+        "development",
+        "rehearsal",
+        "third_comparison",
+        "release_assessment",
+        "tradeoff",
+        "additional_controls"
+      ],
+      "rows": 12,
+      "sha256": "253f1cc32c8cfa214f3efd8b4e86ad635225eda400bac7663375f611fac71826"
+    },
+    "owner.csv": {
+      "bytes": 10485,
+      "inputs": [
+        "owner"
+      ],
+      "rows": 216,
+      "sha256": "0e4a345bf22479f89f0c9a032b0a054e34f6c48299bf718b6a6e16179d887c03"
+    },
+    "phases.csv.gz": {
+      "bytes": 134017,
+      "inputs": [
+        "phases"
+      ],
+      "rows": 11880,
+      "sha256": "511cd98a981cbc7223f954c916652ca5fbe74dbed0abb20fd2ccbc22797d167a"
+    },
+    "purpose.csv.gz": {
+      "bytes": 426745,
+      "inputs": [
+        "purpose"
+      ],
+      "rows": 52488,
+      "sha256": "97489fce48780f5c32972a3468d4de5702ef94a325b0385bce698cccde06fed8"
+    },
+    "repeat.csv": {
+      "bytes": 1005,
+      "inputs": [
+        "repeat"
+      ],
+      "rows": 14,
+      "sha256": "f695e7564b6172eb0c7362762b9089f2fda7f58c54fd9c284666bc94e3dbac6a"
+    },
+    "reuse.csv": {
+      "bytes": 10264,
+      "inputs": [
+        "reuse"
+      ],
+      "rows": 225,
+      "sha256": "f2089bb27b7110092fb6a5ad06923479355e646fe19f23a54f875de03bf86e2e"
+    },
+    "role.csv": {
+      "bytes": 3334,
+      "inputs": [
+        "role"
+      ],
+      "rows": 243,
+      "sha256": "4e9fc9c17c2433dae0f8fcf15b51bd64e297b6dcb3fed6042fef896bf6336eae"
+    },
+    "safety.csv": {
+      "bytes": 498,
+      "inputs": [
+        "plan_selection",
+        "scope_first",
+        "scope_ancestor",
+        "scope_combined",
+        "exam",
+        "field_levels",
+        "assessment",
+        "package_first",
+        "package_revised",
+        "held_out"
+      ],
+      "rows": 18,
+      "sha256": "0be1d3a62a1c971c812a7493b5402fdd368877d4bebb5ac8f760a9b355686e4e"
+    },
+    "scan.csv.gz": {
+      "bytes": 55183,
+      "inputs": [
+        "scan"
+      ],
+      "rows": 3960,
+      "sha256": "5a9ff4e17db80278366c1aa7f1db2c3773280a26575d2a7ff92de1610d40ef5f"
+    },
+    "shortlist.csv": {
+      "bytes": 10232,
+      "inputs": [
+        "shortlist"
+      ],
+      "rows": 150,
+      "sha256": "838252834fa4e8c941811c0f2e5699abd745e102a804940ab20aaf21814a2813"
+    },
+    "timing.csv": {
+      "bytes": 5315,
+      "inputs": [
+        "timing",
+        "release_design"
+      ],
+      "rows": 54,
+      "sha256": "84e0b5e20a265d3eafcef0a8db029efc25f781e2b582f9752c370d8fdbf6db03"
+    }
+  }
+}

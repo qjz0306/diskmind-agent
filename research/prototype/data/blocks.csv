@@ -1,0 +1,4 @@
+block,n,format,verified,prior_format,prior_verified,supported,additional,references,initial,middle,correct,regressions,changes,roles,prior_roles,app,app_hits,app_marked_cache,app_proposals,held,same,proposed,head_pairs,identical,duplicate_fp,duplicate_fn,duplicate_unreadable,reference_seconds,extra_seconds,extra_labels,verified_first,supplement,still_probable
+I,11831,11269,10574,11239,10557,10742,168,2284,2277,2283,2283,0,6,11375,11375,914,914,0,0,11831,0,0,90,90,0,0,0,42.075029800000266,6.31098590000056,29,9,1,19
+II,11831,11326,10608,11291,10589,10786,178,2198,2191,2198,2198,0,7,11347,11347,973,972,0,0,11831,0,0,101,100,0,0,0,41.27091380000002,2.5548698000002332,29,12,3,14
+III,11831,11301,10544,11265,10528,10726,182,2215,2208,2214,2214,0,6,11327,11327,975,975,0,0,11831,0,0,103,103,0,0,0,33.47270930000013,1.1986089000001812,30,9,0,21
