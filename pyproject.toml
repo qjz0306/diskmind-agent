@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diskmind-agent"
+version = "0.1.0"
+description = "Local read-only file organizer and duplicate finder for AI agents, with an MCP server and JSON CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp-server", "agent-skills", "disk-cleanup", "file-organizer", "duplicate-finder", "read-only"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: System :: Filesystems"]
+dependencies = ["filetype>=1.2,<2", "imagesize>=1.4,<3", "Pillow>=11.3,<14", "defusedxml>=0.7.1,<1"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0,<3"]
+
+[project.scripts]
+diskmind-agent = "diskmind_agent.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/qjz0306/diskmind-agent"
+Issues = "https://github.com/qjz0306/diskmind-agent/issues"
+Research = "https://github.com/qjz0306/diskmind-agent/tree/main/research"
+
+[tool.setuptools.packages.find]
+where = ["src"]

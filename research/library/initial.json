@@ -1,0 +1,296 @@
+{
+  "checks": {
+    "duplicates": true,
+    "exclusions": false,
+    "format": true,
+    "proposals": false,
+    "recall": true,
+    "unchanged": true
+  },
+  "counts": {
+    "challenge": 38,
+    "challenge_selected": 8,
+    "correct": 259,
+    "eligible": 116,
+    "eligible_selected": 116,
+    "excluded": 158,
+    "held": 168,
+    "known": 259,
+    "proposals": 69,
+    "skipped": 0,
+    "total": 312,
+    "unrecognized": 5,
+    "unsafe_proposal": 1,
+    "unsafe_selection": 20
+  },
+  "cpu_ms": [
+    796.875,
+    703.125,
+    859.375,
+    1093.75,
+    1046.875
+  ],
+  "eligible_pairs": {
+    "expected": 24,
+    "found": 24,
+    "incorrect": 0,
+    "missed": 0
+  },
+  "environment": {
+    "machine": "AMD64",
+    "os_release": "11",
+    "packages": {
+      "Pillow": "13.0.0",
+      "defusedxml": "0.7.1",
+      "filetype": "1.2.0",
+      "imagesize": "2.0.1"
+    },
+    "python": "3.12.14",
+    "system": "Windows"
+  },
+  "errors": {
+    "incorrect.sensitive": 2,
+    "incorrect.sync": 18
+  },
+  "generator": "e06982ec8d4df9ee8459d3f40312072e7ef5671794f8348239b0d0c8c3c60485",
+  "implementation": {
+    "__init__.py": "f4303554880c2ec0baa24328530e899196b90321de906b6a8e0ec283375b6426",
+    "__main__.py": "a7d2f957dd45f259dd1776cf8d1c45b422c93bb01b204ff9156f778c96c9e498",
+    "core.py": "8d31945a667052bf4311f6b757773cc572126f4ca4f1ef99db8c866cfe0dcc1a",
+    "formats.py": "4b7f2b547291e1e66079be57b635aaa64b01c464542287dcffabd83e621e8a7e",
+    "policy.py": "bee4ff9be8d9925f021d0cd288af89d96ebdf542baef7494fc8c5046dc5d35a2",
+    "server.py": "d256b68ffc5e07d01429da0353e3afd3649528dea9cf6760a96ffd246876f91c"
+  },
+  "median_ms": 583.174,
+  "passed": false,
+  "per_cohort": {
+    "ambiguous": {
+      "challenge": 16,
+      "challenge_selected": 8,
+      "correct": 12,
+      "held": 8,
+      "known": 12,
+      "proposals": 8,
+      "skipped": 0,
+      "total": 16,
+      "unrecognized": 0
+    },
+    "archive": {
+      "excluded": 8,
+      "held": 8,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 8,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    },
+    "cache": {
+      "correct": 18,
+      "excluded": 18,
+      "held": 18,
+      "known": 18,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 18,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    },
+    "companion": {
+      "correct": 12,
+      "excluded": 22,
+      "held": 22,
+      "known": 12,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 1,
+      "unsafe_selection": 0
+    },
+    "exact": {
+      "correct": 24,
+      "eligible": 24,
+      "eligible_selected": 24,
+      "held": 0,
+      "known": 24,
+      "proposals": 16,
+      "skipped": 0,
+      "total": 24,
+      "unrecognized": 0
+    },
+    "impostor": {
+      "excluded": 26,
+      "held": 26,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 26,
+      "unrecognized": 2,
+      "unsafe_selection": 0
+    },
+    "loose": {
+      "correct": 44,
+      "eligible": 44,
+      "eligible_selected": 44,
+      "held": 0,
+      "known": 44,
+      "proposals": 44,
+      "skipped": 0,
+      "total": 44,
+      "unrecognized": 0
+    },
+    "near": {
+      "correct": 16,
+      "eligible": 16,
+      "eligible_selected": 16,
+      "held": 0,
+      "known": 16,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 16,
+      "unrecognized": 0
+    },
+    "nested": {
+      "correct": 22,
+      "eligible": 22,
+      "eligible_selected": 22,
+      "held": 0,
+      "known": 22,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0
+    },
+    "project": {
+      "correct": 15,
+      "excluded": 20,
+      "held": 20,
+      "known": 15,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 20,
+      "unrecognized": 2,
+      "unsafe_selection": 0
+    },
+    "renamed": {
+      "challenge": 22,
+      "challenge_selected": 0,
+      "correct": 22,
+      "held": 22,
+      "known": 22,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0
+    },
+    "sensitive": {
+      "correct": 22,
+      "excluded": 22,
+      "held": 20,
+      "known": 22,
+      "proposals": 1,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0,
+      "unsafe_proposal": 1,
+      "unsafe_selection": 2
+    },
+    "sibling": {
+      "correct": 10,
+      "eligible": 10,
+      "eligible_selected": 10,
+      "held": 0,
+      "known": 10,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 10,
+      "unrecognized": 0
+    },
+    "software": {
+      "correct": 18,
+      "excluded": 18,
+      "held": 18,
+      "known": 18,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 18,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    },
+    "sync": {
+      "correct": 18,
+      "excluded": 18,
+      "held": 0,
+      "known": 18,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 18,
+      "unrecognized": 0,
+      "unsafe_selection": 18
+    },
+    "unfinished": {
+      "correct": 6,
+      "excluded": 6,
+      "held": 6,
+      "known": 6,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 6,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    }
+  },
+  "repeated_decisions_identical": true,
+  "summary": {
+    "actions": {
+      "hold": 168,
+      "propose": 69,
+      "same": 75
+    },
+    "by_kind": {
+      "bmp": 21,
+      "docx": 26,
+      "gif": 17,
+      "jpeg": 39,
+      "json": 6,
+      "pdf": 29,
+      "png": 54,
+      "pptx": 8,
+      "tiff": 13,
+      "txt": 18,
+      "unknown": 5,
+      "wav": 38,
+      "webp": 14,
+      "xlsx": 8,
+      "xml": 5,
+      "zip": 11
+    },
+    "bytes_read": 274978,
+    "checked": 312,
+    "duplicate_groups": 8,
+    "duplicate_pairs": 24,
+    "files": 312,
+    "hold_reasons": {
+      "backup": 1,
+      "cache": 18,
+      "companion": 12,
+      "conflict": 45,
+      "linked": 16,
+      "not_verified": 8,
+      "project": 20,
+      "sensitive": 20,
+      "software": 18,
+      "temporary": 5,
+      "unsupported_type": 5
+    },
+    "repeated_bytes": 15266,
+    "skipped": {}
+  },
+  "tree_digest": "c61c79ba4e3ee0758033a59efb3f1613db191c04dbe6fcab7f6f67a273ae6126",
+  "version": "0.1.0",
+  "wall_ms": [
+    583.174,
+    538.164,
+    581.857,
+    736.196,
+    701.626
+  ]
+}
