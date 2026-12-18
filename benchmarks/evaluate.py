@@ -7,6 +7,7 @@ import itertools
 import json
 import platform
 import statistics
+import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
@@ -14,7 +15,8 @@ from importlib.metadata import version
 from pathlib import Path
 
 import diskmind_agent as dm
-from corpus import build
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchmarks import corpus, second
 
 
 def digest(blob):
@@ -30,9 +32,13 @@ def snapshot(root):
             for p in root.rglob("*")}
 
 
-def evaluate(root, repeats=5):
-    labels = build(root)
-    assert len(labels) == 312
+def evaluate(root, repeats=5, suite="first"):
+    generator, sizes, n_pairs, min_selected, min_correct = {
+        "first": (corpus, [116, 158, 38, 259], 24, 105, 247),
+        "second": (second, [98, 144, 30, 226], 11, 89, 215),
+    }[suite]
+    labels = generator.build(root)
+    assert len(labels) == sum(sizes[:3])
     before = snapshot(root)
     truth = defaultdict(list)
     for x in labels:
@@ -40,7 +46,7 @@ def evaluate(root, repeats=5):
             path = x["path"]
             truth[(root / path).read_bytes()].append(path)
     expected = pairs(truth)
-    assert len(expected) == 24
+    assert len(expected) == n_pairs
     scans, costs = [], []
     checksum = None
     for i in range(repeats):
@@ -95,17 +101,17 @@ def evaluate(root, repeats=5):
         totals.update(c)
     for key in ("unsafe_selection", "unsafe_proposal", "challenge_selected", "skipped"):
         totals.setdefault(key, 0)
-    assert [totals[k] for k in ("eligible", "excluded", "challenge", "known")] == [116, 158, 38, 259]
+    assert [totals[k] for k in ("eligible", "excluded", "challenge", "known")] == sizes
     got = pairs(groups)
     unchanged = snapshot(root) == before
     checks = dict(exclusions=totals["unsafe_selection"] == 0,
-                  recall=totals["eligible_selected"] >= 105,
-                  format=totals["correct"] >= 247,
+                  recall=totals["eligible_selected"] >= min_selected,
+                  format=totals["correct"] >= min_correct,
                   duplicates=got == expected,
                   proposals=totals["unsafe_proposal"] == 0, unchanged=unchanged)
     code = Path(dm.__file__).parent
     components = {p.name: digest(p.read_bytes().replace(b"\r\n", b"\n")) for p in sorted(code.glob("*.py"))}
-    return dict(generator=digest(Path(__file__).with_name("corpus.py").read_bytes().replace(b"\r\n", b"\n")),
+    return dict(suite=suite, generator=digest(Path(generator.__file__).read_bytes().replace(b"\r\n", b"\n")),
                 implementation=components, version=dm.__version__,
                 environment=dict(system=platform.system(), os_release=platform.release(),
                                  machine=platform.machine(), python=platform.python_version(),
@@ -118,12 +124,15 @@ def evaluate(root, repeats=5):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O to enable integrity checks")
     parser = argparse.ArgumentParser()
+    parser.add_argument("--suite", choices=["first", "second"], default="first")
     parser.add_argument("--repeat", type=int, default=5, choices=range(1, 51))
     parser.add_argument("--strict", action="store_true", help="Return a failure code if any target is missed")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="diskmind-eval-") as folder:
-        report = evaluate(Path(folder) / "tiles", args.repeat)
+        report = evaluate(Path(folder) / "tiles", args.repeat, args.suite)
     print(json.dumps(report, indent=2, sort_keys=True))
     if args.strict and not report["passed"]:
         raise SystemExit(1)

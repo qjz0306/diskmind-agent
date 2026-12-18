@@ -19,6 +19,7 @@ def main(argv=None) -> int:
     common.add_argument("--max-files", type=int, default=2000)
     common.add_argument("--max-mib", type=int, default=256, help="Total read budget in MiB")
     common.add_argument("--workers", type=int, default=4, help="1 to 8 concurrent readers")
+    common.add_argument("--evidence", action="store_true", help="Add optional metadata signal codes using the same bytes")
     preview = commands.add_parser("preview", parents=[common], help="Print one JSON page")
     preview.add_argument("--mode", choices=MODES, default="source")
     preview.add_argument("--show", choices=VIEWS, default="all")
@@ -27,7 +28,8 @@ def main(argv=None) -> int:
     commands.add_parser("serve", parents=[common], help="Start local MCP on stdio (requires the mcp extra)")
     opts = cli.parse_args(argv)
     try:
-        cfg = Limits(max_files=opts.max_files, max_bytes=opts.max_mib * MiB, workers=opts.workers)
+        cfg = Limits(max_files=opts.max_files, max_bytes=opts.max_mib * MiB, workers=opts.workers,
+                     evidence=opts.evidence)
         if opts.cmd == "serve":
             from .server import make_server
             server = make_server(opts.root, limits=cfg, include_names=opts.include_names)

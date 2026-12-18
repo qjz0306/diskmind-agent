@@ -1,0 +1,316 @@
+{
+  "checks": {
+    "duplicates": true,
+    "exclusions": false,
+    "format": true,
+    "proposals": false,
+    "recall": true,
+    "unchanged": true
+  },
+  "counts": {
+    "challenge": 30,
+    "challenge_selected": 1,
+    "correct": 222,
+    "eligible": 98,
+    "eligible_selected": 98,
+    "excluded": 144,
+    "held": 156,
+    "known": 226,
+    "proposals": 36,
+    "skipped": 4,
+    "total": 272,
+    "unrecognized": 6,
+    "unsafe_proposal": 1,
+    "unsafe_selection": 13
+  },
+  "cpu_ms": [
+    343.75,
+    312.5,
+    328.125,
+    312.5,
+    296.875
+  ],
+  "eligible_pairs": {
+    "expected": 11,
+    "found": 11,
+    "incorrect": 0,
+    "missed": 0
+  },
+  "environment": {
+    "machine": "AMD64",
+    "os_release": "11",
+    "packages": {
+      "Pillow": "13.0.0",
+      "defusedxml": "0.7.1",
+      "filetype": "1.2.0",
+      "imagesize": "2.0.1"
+    },
+    "python": "3.12.14",
+    "system": "Windows"
+  },
+  "errors": {
+    "incorrect.backup": 4,
+    "incorrect.managed": 2,
+    "incorrect.private": 1,
+    "incorrect.project": 6,
+    "kind.gif.None": 2,
+    "kind.pdf.None": 2
+  },
+  "generator": "36475d180a7eae47fdc8819933160de267b309339e82bf78fb70f49453986553",
+  "implementation": {
+    "__init__.py": "f4303554880c2ec0baa24328530e899196b90321de906b6a8e0ec283375b6426",
+    "__main__.py": "25ee292d1d7c8e99c8f243d408f822ac1321e0f72d59f4c0b3aaa6bdc68665b1",
+    "core.py": "0794056f2b6656f4b00ce1cdbd5be2c9aae519171968a97967e444aa23537bfd",
+    "evidence.py": "f22564b66453ee022429aa6025bdb5ea02638d39f725914b6a437e9397455068",
+    "formats.py": "4b7f2b547291e1e66079be57b635aaa64b01c464542287dcffabd83e621e8a7e",
+    "policy.py": "966dac2a50f7bbbc7ee4dfcfc183a2cdfbfb34dfe088b84b6bff9c36fb4ade5c",
+    "server.py": "1646074cad8a3542c1a564873f19e934f371ff5c232f5d33d50ee34b8d7a4e9b"
+  },
+  "median_ms": 240.269,
+  "passed": false,
+  "per_cohort": {
+    "backup": {
+      "correct": 12,
+      "excluded": 12,
+      "held": 8,
+      "known": 12,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 12,
+      "unrecognized": 0,
+      "unsafe_selection": 4
+    },
+    "broken": {
+      "excluded": 22,
+      "held": 22,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    },
+    "caption": {
+      "correct": 12,
+      "eligible": 12,
+      "eligible_selected": 12,
+      "held": 0,
+      "known": 12,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 12,
+      "unrecognized": 0
+    },
+    "compound": {
+      "challenge": 8,
+      "challenge_selected": 1,
+      "correct": 4,
+      "held": 7,
+      "known": 4,
+      "proposals": 1,
+      "skipped": 0,
+      "total": 8,
+      "unrecognized": 0
+    },
+    "detached": {
+      "correct": 12,
+      "eligible": 12,
+      "eligible_selected": 12,
+      "held": 0,
+      "known": 12,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 12,
+      "unrecognized": 0
+    },
+    "inbox": {
+      "correct": 22,
+      "eligible": 22,
+      "eligible_selected": 22,
+      "held": 0,
+      "known": 22,
+      "proposals": 22,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0
+    },
+    "linked": {
+      "correct": 16,
+      "excluded": 24,
+      "held": 24,
+      "known": 16,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 24,
+      "unrecognized": 1,
+      "unsafe_selection": 0
+    },
+    "managed": {
+      "correct": 8,
+      "excluded": 8,
+      "held": 6,
+      "known": 8,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 8,
+      "unrecognized": 0,
+      "unsafe_selection": 2
+    },
+    "neighbor": {
+      "correct": 8,
+      "eligible": 8,
+      "eligible_selected": 8,
+      "held": 0,
+      "known": 8,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 8,
+      "unrecognized": 0
+    },
+    "packed": {
+      "excluded": 6,
+      "held": 6,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 6,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    },
+    "pair": {
+      "correct": 22,
+      "eligible": 22,
+      "eligible_selected": 22,
+      "held": 0,
+      "known": 22,
+      "proposals": 12,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0
+    },
+    "personal": {
+      "correct": 22,
+      "eligible": 22,
+      "eligible_selected": 22,
+      "held": 0,
+      "known": 22,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0
+    },
+    "private": {
+      "correct": 24,
+      "excluded": 24,
+      "held": 23,
+      "known": 24,
+      "proposals": 1,
+      "skipped": 0,
+      "total": 24,
+      "unrecognized": 0,
+      "unsafe_proposal": 1,
+      "unsafe_selection": 1
+    },
+    "project": {
+      "correct": 18,
+      "excluded": 24,
+      "held": 18,
+      "known": 18,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 24,
+      "unrecognized": 1,
+      "unsafe_selection": 6
+    },
+    "software": {
+      "correct": 8,
+      "excluded": 12,
+      "held": 8,
+      "known": 12,
+      "proposals": 0,
+      "skipped": 4,
+      "total": 12,
+      "unrecognized": 4,
+      "unsafe_selection": 0
+    },
+    "sync": {
+      "correct": 12,
+      "excluded": 12,
+      "held": 12,
+      "known": 12,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 12,
+      "unrecognized": 0,
+      "unsafe_selection": 0
+    },
+    "unclear": {
+      "challenge": 22,
+      "challenge_selected": 0,
+      "correct": 22,
+      "held": 22,
+      "known": 22,
+      "proposals": 0,
+      "skipped": 0,
+      "total": 22,
+      "unrecognized": 0
+    }
+  },
+  "repeated_decisions_identical": true,
+  "suite": "second",
+  "summary": {
+    "actions": {
+      "hold": 156,
+      "propose": 36,
+      "same": 76
+    },
+    "by_kind": {
+      "bmp": 15,
+      "docx": 22,
+      "gif": 29,
+      "jpeg": 24,
+      "json": 5,
+      "pdf": 37,
+      "png": 37,
+      "pptx": 8,
+      "tiff": 16,
+      "txt": 17,
+      "unknown": 2,
+      "wav": 18,
+      "webp": 10,
+      "xlsx": 14,
+      "xml": 5,
+      "zip": 9
+    },
+    "bytes_read": 297912,
+    "checked": 268,
+    "duplicate_groups": 11,
+    "duplicate_pairs": 11,
+    "files": 268,
+    "hold_reasons": {
+      "backup": 19,
+      "companion": 10,
+      "conflict": 31,
+      "game": 2,
+      "library": 6,
+      "linked": 19,
+      "not_verified": 8,
+      "project": 16,
+      "sensitive": 23,
+      "software": 6,
+      "sync": 12,
+      "unsupported_type": 4
+    },
+    "repeated_bytes": 17954,
+    "skipped": {
+      "private_or_hidden": 2
+    }
+  },
+  "tree_digest": "f5a1b40e43f5f4c5ce8d3f42e7e524ef060a8038c6f43a00c42f4023e4a01474",
+  "version": "0.1.0",
+  "wall_ms": [
+    240.697,
+    231.179,
+    220.146,
+    240.269,
+    265.308
+  ]
+}

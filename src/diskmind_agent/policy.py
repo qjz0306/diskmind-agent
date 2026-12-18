@@ -47,7 +47,9 @@ _WRAPPERS = _SIDECARS | _BACKUP | _TEMP
 _PRIVATE = set(
     "passport passports ssn identity idcard health medical diagnosis insurance salary payroll "
     "tax taxes taxreturn bank banking statement contract contracts private sensitive confidential "
-    "financial finance invoices invoice password passwords secrets secret credentials wallet "
+    "financial finance invoice invoices password passwords secrets secret credentials wallet "
+    "payslip payslips paycheck paychecks paystub paystubs wages pension income revenue "
+    "idcard nationalid identitycard visa biometric biometrics prescription patient patients "
     "recovery codes keys keychain".split()
 )
 _PRIVATE_EXT = set("pem key p12 pfx kdbx gpg asc ppk ovpn env".split())
@@ -84,9 +86,14 @@ def _context(name: str) -> set[str]:
         token in name for token in ("备份", "備份", "快照", "恢复", "還原")
     ):
         result.add("backup")
-    if words & {"cloud", "sync", "synced", "cloudsync", "syncroot"} or any(
-        token in name for token in ("同步", "网盘", "雲端", "云盘")
-    ):
+    if words & {"cloud", "sync", "synced", "syncing", "cloudsync", "syncroot", "onedrive", "dropbox",
+                "icloud", "syncthing", "nextcloud", "owncloud", "seafile", "boxsync", "pcloud",
+                "googledrive", "gdrive", "megasync", "nutstore", "synology", "baidunetdisk"} or any(
+        token in name for token in ("同步", "网盘", "雲端", "云盘", "雲盤", "坚果云", "堅果雲",
+                                    "微云", "百度云", "云端", "阿里云")
+    ) or bool(re.search(
+        r"(?:^|[^a-z])(?:google|one|icloud|box|proton|amazon|synology|baidu)[\s_.-]*drive(?:$|[^a-z])", name
+    )):
         result.add("sync")
     if name in {"library", "libraries", "photo library", "照片图库"} or name.endswith(_LIBRARY_SUFFIXES):
         result.add("library")
@@ -141,7 +148,9 @@ def _invalid(part: str) -> bool:
 def _sensitive(part: str) -> bool:
     return bool(_words(part) & _PRIVATE) or any(
         x in part for x in ("隐私", "私密", "机密", "身份证", "護照", "护照", "证件", "合同",
-                           "银行", "工资", "病历", "发票", "密码", "密钥", "私钥", "助记词")
+                           "银行", "工资", "病历", "发票", "密码", "密钥", "私钥", "助记词",
+                           "薪资", "薪水", "税单", "报税", "个税", "纳税", "病史", "诊断", "处方",
+                           "医疗", "保密", "社保", "财务", "保险", "居住证", "驾驶证", "户口", "出生证")
     )
 
 

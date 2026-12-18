@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from secrets import token_hex
 from threading import Lock
-from typing import Literal
+from typing import Any, Literal
 
 from . import __version__
 from .core import Limits, Scope, _scan
@@ -31,7 +31,7 @@ def make_server(root, *, limits: Limits | None = None, include_names: bool = Fal
     hints = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 
     @app.tool(annotations=hints, structured_output=True)
-    def scan_folder() -> dict:
+    def scan_folder() -> dict[str, Any]:
         """Organize my files / 帮我整理硬盘. Inspect the configured folder, producing a private, read-only summary and a new snapshot ID. Replaces the previous snapshot."""
         nonlocal current, ticket
         with guard:
@@ -46,7 +46,7 @@ def make_server(root, *, limits: Limits | None = None, include_names: bool = Fal
     @app.tool(annotations=hints, structured_output=True)
     def preview_files(snapshot: str, mode: Literal["source", "type", "month"] = "source",
                       show: Literal["all", "propose", "same", "hold", "duplicates"] = "propose",
-                      offset: int = 0, limit: int = 20) -> dict:
+                      offset: int = 0, limit: int = 20) -> dict[str, Any]:
         """Preview an existing scan, including duplicate groups and held companions. Source preserves nested folders. Use next_offset for more, limit 1..100. No filesystem actions."""
         with guard:
             if current is None or snapshot != ticket:

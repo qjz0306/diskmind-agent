@@ -39,8 +39,11 @@ class Limits:
     file_bytes: int = 16 * MiB
     max_depth: int = 16
     workers: int = 4
+    evidence: bool = False
 
     def __post_init__(self) -> None:
+        if type(self.evidence) is not bool:
+            raise ValueError("evidence must be a boolean")
         for name, top in (("max_files", 20000), ("max_bytes", 4 * 1024 * MiB),
                           ("file_bytes", 16 * MiB), ("max_depth", 48), ("workers", 8)):
             n = getattr(self, name)
@@ -137,6 +140,7 @@ class _Entry:
     duplicate: str = ""
     family: str = ""
     read: int = 0
+    signals: list[str] = field(default_factory=list)
 
 
 def _check_dirs(parents: tuple) -> None:
@@ -144,7 +148,7 @@ def _check_dirs(parents: tuple) -> None:
         raise ScopeError("Directory changed")
 
 
-def _inspect(root: Path, e: _Entry) -> None:
+def _inspect(root: Path, e: _Entry, with_evidence: bool) -> None:
     if e.reason:
         return
     p = root / e.relative
@@ -171,10 +175,16 @@ def _inspect(root: Path, e: _Entry) -> None:
     e.digest = hashlib.sha256(data).digest()
     e.kind, e.confidence = detect(p.name, data)
     e.role, e.reason = inspect_policy(e.relative, e.kind, e.confidence, e.flags)
+    if with_evidence:
+        from .evidence import signals
+        e.signals = signals(p.name, data, e.kind)
 
 
 def _inventory(scope: Scope, limits: Limits):
-    pending = [(scope.root, 0, frozenset(), scope.chain)]
+    # Inherit obvious managed locations even when the selected root is a
+    # subfolder. Use only the path supplied, never list its parents.
+    inherited = frozenset().union(*(folder_flags(p.name, set()) for p in scope.root.parents))
+    pending = [(scope.root, 0, inherited - {"cache"}, scope.chain)]
     files, taken, seen = [], 0, 0
     omitted, blocked, existing = Counter(), set(), set()
     truncated = False
@@ -207,7 +217,8 @@ def _inventory(scope: Scope, limits: Limits):
         local = flags | folder_flags(directory.name, set(names))
         if not depth:
             existing.update(_fold(n) for n in names)
-            if inspect_policy(directory.name + "/item.jpg", "jpeg", "verified", frozenset())[0] == "sensitive":
+            if any(inspect_policy(p.name + "/item.jpg", "jpeg", "verified", frozenset())[0] == "sensitive"
+                   for p, _ in parents if p.name):
                 local = local | {"incomplete"}
         children = []
         for name in sorted(names, key=lambda n: (_fold(n), n)):
@@ -342,6 +353,8 @@ class Preview:
             row = dict(id=f"I{i:05d}", family=e.family, kind=e.kind, confidence=e.confidence,
                        role=e.role, action=action, reason=e.reason, group=bucket, size=e.size,
                        duplicate_group=e.duplicate or None)
+            if e.signals:
+                row["signals"] = list(e.signals)
             if self._disclose:
                 row.update(path=e.relative, proposed_path=dest or None)
             items.append(row)
@@ -363,7 +376,7 @@ def _scan(scope: Scope, limits: Limits, include_names: bool) -> Preview:
     scope.check()
     files, skipped, blocked, existing, truncated = _inventory(scope, limits)
     with ThreadPoolExecutor(max_workers=limits.workers) as pool:
-        list(pool.map(lambda e: _inspect(scope.root, e), files))
+        list(pool.map(lambda e: _inspect(scope.root, e, limits.evidence), files))
     scope.check()
     sizes = _link(files, blocked, truncated)
     return Preview(files, skipped, sizes, existing, include_names)
